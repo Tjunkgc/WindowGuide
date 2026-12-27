@@ -1,0 +1,26 @@
+name: Build WindowGuide
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline checks
+        shell: cmd
+        run: call build.cmd test
+      - name: Build x64
+        shell: cmd
+        run: call build.cmd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WindowGuide-Windows-x64
+          path: |
+            WindowGuide.exe
+            LICENSE
+            README.md
+            preview.png
+            QuickStart.txt
