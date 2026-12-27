@@ -1,0 +1,16 @@
+*.exe
+*.pdb
+*.zip
+*.log
+*.gif
+*.wav
+*.key
+*.pem
+.env*
+ui-test.png
+ui-error.txt
+.vs/
+.vscode/
+bin/
+obj/
+Thumbs.db
